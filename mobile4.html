@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Shopping Cart & Product Detail</title>
+<style>
+  /* Reset and base */
+  * {
+    box-sizing: border-box;
+  }
+  body {
+    font-family: Arial, sans-serif;
+    background: #fff;
+    color: #222;
+    margin: 0;
+    padding: 0;
+  }
+  img {
+    max-width: 100%;
+    display: block;
+  }
+  a {
+    text-decoration: none;
+    color: #1a73e8;
+  }
+  button {
+    cursor: pointer;
+  }
+
+  /* Common containers */
+  .container {
+    max-width: 480px;
+    margin: 0 auto;
+    padding: 0 16px 24px;
+  }
+  .section-title {
+    font-weight: bold;
+    font-size: 18px;
+    margin: 24px 0 12px;
+  }
+
+  /* Header Icons */
+  header {
+    display: flex;
+    align-items: center;
+    padding: 12px 16px;
+    border-bottom: 1px solid #ddd;
+    gap: 16px;
+  }
+  header .icon {
+    width: 24px;
+    height: 24px;
+    fill: #222;
+    cursor: pointer;
+  }
+
+
+  /* Shopping Cart */
+
+  .cart-header {
+    display: flex;
+    align-items: center;
+    padding: 12px 0;
+    font-weight: 700;
+    font-size: 18px;
+  }
+  .cart-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid #eee;
+  }
+  .cart-item img {
+    width: 58px;
+    height: 58px;
+    border-radius: 6px;
+    object-fit: contain;
+  }
+  .cart-item-info {
+    flex-grow: 1;
+  }
+  .cart-item-title {
+    font-weight: 600;
+    font-size: 15px;
+    line-height: 1.2;
+    margin-bottom: 4px;
+  }
+  .cart-item-subtitle {
+    font-size: 12px;
+    color: #888;
+    line-height: 1.2;
+  }
+  .cart-item-subtitle span {
+    display: inline-block;
+    margin-right: 8px;
+  }
+  .cart-item-price {
+    font-weight: 600;
+    font-size: 15px;
+    white-space: nowrap;
+  }
+  .cart-item-qty {
+    display: flex;
+    align-items: center;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    overflow: hidden;
+    margin-right: 12px;
+  }
+  .qty-btn {
+    width: 32px;
+    height: 32px;
+    background: #f7f7f7;
+    border: none;
+    font-size: 20px;
+    line-height: 1;
+    color: #444;
+    user-select: none;
+  }
+  .qty-display {
+    width: 40px;
+    text-align: center;
+    font-weight: 600;
+    font-size: 14px;
+    color: #222;
+    border-left: 1px solid #ddd;
+    border-right: 1px solid #ddd;
+    user-select: none;
+  }
+  .cart-item-actions {
+    cursor: pointer;
+    width: 24px;
+    height: 24px;
+    fill: #888;
+  }
+
+  .cart-summary {
+    margin-top: 12px;
+    border-top: 1px solid #ddd;
+    padding-top: 12px;
+    font-size: 14px;
+    color: #444;
+  }
+  .cart-summary-row {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 6px;
+  }
+  .cart-summary-row.total {
+    font-weight: 700;
+    font-size: 16px;
+    margin-top: 12px;
+    border-top: 1px solid #ddd;
+    padding-top: 12px;
+  }
+  .checkout-btn {
+    width: 100%;
+    background-color: #00b22d;
+    color: white;
+    font-weight: 700;
+    font-size: 15px;
+    padding: 12px 0;
+    border: none;
+    border-radius: 6px;
+    margin-top: 12px;
+  }
+
+  /* Saved for later */
+  .saved-later-item {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    margin-bottom: 16px;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+  }
+  .saved-later-item img {
+    width: 68px;
+    height: 68px;
+    object-fit: contain;
+    border-radius: 6px;
+  }
+  .saved-later-info {
+    flex-grow: 1;
+  }
+  .saved-later-title {
+    font-weight: 700;
+    font-size: 14px;
+    margin-bottom: 4px;
+  }
+  .saved-later-price {
+    font-weight: 600;
+    margin-bottom: 6px;
+  }
+  .saved-later-actions button {
+    border: none;
+    background: none;
+    font-size: 13px;
+    padding: 6px 10px;
+    border-radius: 4px;
+    cursor: pointer;
+  }
+  .btn-move {
+    color: #1a73e8;
+    background: #e5f1ff;
+    margin-right: 8px;
+  }
+  .btn-remove {
+    color: #d93025;
+    background: #fdecea;
+  }
+
+
+  /* Responsive */
+  @media (max-width: 480px) {
+    .cart-item {
+      gap: 8px;
+    }
+    .cart-item img {
+      width: 48px;
+      height: 48px;
+    }
+    .saved-later-item img {
+      width: 56px;
+      height: 56px;
+    }
+    .similar-product-card {
+      flex: 0 0 110px;
+    }
+    .similar-product-card img {
+      height: 75px;
+    }
+  }
+</style>
+</head>
+<body>
+
+<!-- Header -->
+<header>
+  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H19v-2z"></path></svg>
+  <strong>Shopping cart</strong>
+  </header>
+
+<div class="container">
+
+  <!-- Cart Items -->
+  <div class="cart-item">
+    <img src="Bitmap.png" alt="T-shirt" />
+    <div class="cart-item-info">
+      <div class="cart-item-title">T-shirts with multiple colors for men</div>
+      <div class="cart-item-subtitle">
+        <span>Size: medium, Color: blue</span> 
+        <span>Seller: Artel Market</span>
+      </div>
+    </div>
+    <div class="cart-item-qty">
+      <button class="qty-btn" aria-label="Decrease quantity">−</button>
+      <div class="qty-display">2</div>
+      <button class="qty-btn" aria-label="Increase quantity">+</button>
+    </div>
+    <div class="cart-item-price">$78.99</div>
+    <svg class="cart-item-actions" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="2"></circle><circle cx="12" cy="12" r="2"></circle><circle cx="12" cy="19" r="2"></circle></svg>
+  </div>
+
+  <div class="cart-item">
+    <img src="image 26.png" alt="Backpack" />
+    <div class="cart-item-info">
+      <div class="cart-item-title">Solid Backpack blue jeans large size</div>
+      <div class="cart-item-subtitle">
+        <span>Size: medium, Color: blue</span> 
+        <span>Seller: Artel Market</span>
+      </div>
+    </div>
+    <div class="cart-item-qty">
+      <button class="qty-btn" aria-label="Decrease quantity">−</button>
+      <div class="qty-display">1</div>
+      <button class="qty-btn" aria-label="Increase quantity">+</button>
+    </div>
+    <div class="cart-item-price">$78.99</div>
+    <svg class="cart-item-actions" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="2"></circle><circle cx="12" cy="12" r="2"></circle><circle cx="12" cy="19" r="2"></circle></svg>
+  </div>
+
+  <div class="cart-item">
+    <img src="image 85 (2).png" alt="Water boiler" />
+    <div class="cart-item-info">
+      <div class="cart-item-title">Water boiler black for kitchen, 1200 Watt</div>
+      <div class="cart-item-subtitle">
+        <span>Size: medium, Color: blue</span> 
+        <span>Seller: Artel Market</span>
+      </div>
+    </div>
+    <div class="cart-item-qty">
+      <button class="qty-btn" aria-label="Decrease quantity">−</button>
+      <div class="qty-display">2</div>
+      <button class="qty-btn" aria-label="Increase quantity">+</button>
+    </div>
+    <div class="cart-item-price">$78.99</div>
+    <svg class="cart-item-actions" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="2"></circle><circle cx="12" cy="12" r="2"></circle><circle cx="12" cy="19" r="2"></circle></svg>
+  </div>
+
+  <!-- Summary -->
+  <div class="cart-summary">
+    <div class="cart-summary-row"><span>Items (3):</span><span>$32.00</span></div>
+    <div class="cart-summary-row"><span>Shipping:</span><span>$10.00</span></div>
+    <div class="cart-summary-row"><span>Tax:</span><span>$7.00</span></div>
+    <div class="cart-summary-row total"><span>Total:</span><span>$220.00</span></div>
+    <button class="checkout-btn">Checkout (3 items)</button>
+  </div>
+
+  <!-- Saved for later -->
+  <div class="section-title">Saved for later</div>
+
+  <div class="saved-later-item">
+    <img src="image 29.png" alt="Regular Fit Resort Shirt 1" />
+    <div class="saved-later-info">
+      <div class="saved-later-title">Regular Fit Resort Shirt</div>
+      <div class="saved-later-price">$57.70</div>
+      <div class="saved-later-actions">
+        <button class="btn-move">Move to cart</button>
+        <button class="btn-remove">Remove</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="saved-later-item">
+    <img src="image 23.png" alt="Regular Fit Resort Shirt 2" />
+    <div class="saved-later-info">
+      <div class="saved-later-title">Regular Fit Resort Shirt</div>
+      <div class="saved-later-price">$57.70</div>
+      <div class="saved-later-actions">
+        <button class="btn-move">Move to cart</button>
+        <button class="btn-remove">Remove</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="saved-later-item">
+    <img src="8.png" alt="Regular Fit Resort Shirt 3" />
+    <div class="saved-later-info">
+      <div class="saved-later-title">Regular Fit Resort Shirt</div>
+      <div class="saved-later-price">$57.70</div>
+      <div class="saved-later-actions">
+        <button class="btn-move">Move to cart</button>
+        <button class="btn-remove">Remove</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+</body>
+</html>
